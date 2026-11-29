@@ -3,8 +3,8 @@
 #define NOB_IMPLEMENTATION
 #include "thirdparty/nob.h"
 
-#define BUILD_FOLDER      "build/"
-#define SRC_FOLDER        "src/"
+#define BUILD_FOLDER  "build/"
+#define SRC_FOLDER    "src/"
 
 int main(int argc, char **argv)
 {
@@ -26,20 +26,25 @@ int main(int argc, char **argv)
 
     if (!cmd_run(&cmd)) return 1;
 
-    if (argc > 0 && strcmp(argv[0], "-run") == 0) {
+    if (argc == 0) return 0;
+
+    if (strcmp(argv[0], "-run") == 0) {
         shift(argv, argc);
         cmd_append(&cmd, BUILD_FOLDER"ytd");
         for (int i = 0; i < argc; ++i) cmd_append(&cmd, argv[i]);
         if (!cmd_run(&cmd)) return 1;
-    }
-
-    if (argc == 1 && strcmp(argv[0], "-install") == 0) {
+    } else if (strcmp(argv[0], "-install") == 0) {
         const char *home = getenv("HOME");
-        assert(home);
+        if (!home) {
+            nob_log(ERROR, "HOME is not set");
+            return 1;
+        }
         cmd_append(&cmd, "cp", BUILD_FOLDER"ytd", temp_sprintf("%s/%s", home, ".local/bin"));
         if (!cmd_run(&cmd)) return 1;
+    } else {
+        nob_log(ERROR, "unknown flag: %s", argv[0]);
+        return 1;
     }
 
-    cmd_free(cmd);
     return 0;
 }
