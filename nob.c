@@ -28,19 +28,18 @@ int main(int argc, char **argv)
 
     if (argc > 0 && strcmp(argv[0], "-run") == 0) {
         shift(argv, argc);
-        Cmd cmd = {0};
         cmd_append(&cmd, BUILD_FOLDER"ytd");
         for (int i = 0; i < argc; ++i) cmd_append(&cmd, argv[i]);
         if (!cmd_run(&cmd)) return 1;
     }
 
     if (argc == 1 && strcmp(argv[0], "-install") == 0) {
-        Cmd cmd = {0};
         const char *home = getenv("HOME");
         assert(home);
         cmd_append(&cmd, "cp", BUILD_FOLDER"ytd", temp_sprintf("%s/%s", home, ".local/bin"));
         if (!cmd_run(&cmd)) return 1;
     }
 
+    cmd_free(cmd);
     return 0;
 }
