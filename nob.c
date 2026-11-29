@@ -20,6 +20,7 @@ int main(int argc, char **argv)
     cmd_append(&cmd, "cc");
     cmd_append(&cmd, "-Wall", "-Wextra");
     if (asan) cmd_append(&cmd, "-g", "-fsanitize=address,undefined");
+    cmd_append(&cmd, "-Ithirdparty");
     cmd_append(&cmd, "-o", BUILD_FOLDER"ytd", SRC_FOLDER"ytd.c");
     cmd_append(&cmd, "-lsqlite3");
 

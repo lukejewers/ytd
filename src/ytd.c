@@ -7,9 +7,9 @@
 
 #include "sqlite3.h"
 #define FLAG_IMPLEMENTATION
-#include "../thirdparty/flag.h"
+#include "flag.h"
 #define NOB_IMPLEMENTATION
-#include "../thirdparty/nob.h"
+#include "nob.h"
 
 typedef struct {
     char *title;
