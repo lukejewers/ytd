@@ -366,11 +366,17 @@ int main(int argc, char **argv)
         }
     } else if (download_list->count > 0) {
         bool audio_only = false;
+        size_t failed = 0;
         for (size_t i = 0; i < download_list->count; i++) {
             if (!download_video(db, download_list->items[i], *platform, audio_only)) {
-                status = EXIT_FAILURE;
-                goto out;
+                download_list->items[failed++] = download_list->items[i];
             }
+        }
+        if (failed > 0) {
+            fprintf(stderr, "[ytd] %zu of %zu downloads failed:", failed, download_list->count);
+            for (size_t i = 0; i < failed; i++) fprintf(stderr, " %s", download_list->items[i]);
+            fprintf(stderr, "\n");
+            status = EXIT_FAILURE;
         }
     }
 
