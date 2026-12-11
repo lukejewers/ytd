@@ -51,31 +51,16 @@ bool ytdlp_latest_videos(const char *uploader_id, uint64_t latest, const char *p
     }
 
     Cmd cmd = {0};
-    Chain chain = {0};
-    bool ok = false;
-    if (!chain_begin(&chain)) goto cleanup;
-    {
-        cmd_append(&cmd, "yt-dlp");
-        cmd_append(&cmd, "--playlist-end", temp_sprintf("%" PRIu64, latest));
-        cmd_append(&cmd, "--flat-playlist");
-        cmd_append(&cmd, "--extractor-args", "youtubetab:approximate_date");
-        cmd_append(&cmd, "--ignore-errors");
-        cmd_append(&cmd, "-j", temp_sprintf("https://youtube.com/%s", uploader_id));
-        if (!chain_cmd(&chain, &cmd)) goto cleanup;
-
-        cmd_append(&cmd, "jq");
-        cmd_append(&cmd, "-r",
-                   "select(.url | contains(\"/shorts/\") | not) "
-                   "| select((.live_status // \"not_live\") == \"not_live\") "
-                   "| \"[\\(.upload_date)] [\\(.id)] \\(.title)\"");
-        if (!chain_cmd(&chain, &cmd)) goto cleanup;
-    }
-    if (!chain_end(&chain)) goto cleanup;
-    ok = true;
-
- cleanup:
+    cmd_append(&cmd, "yt-dlp");
+    cmd_append(&cmd, "--playlist-end", temp_sprintf("%" PRIu64, latest));
+    cmd_append(&cmd, "--flat-playlist");
+    cmd_append(&cmd, "--extractor-args", "youtubetab:approximate_date");
+    cmd_append(&cmd, "--ignore-errors");
+    cmd_append(&cmd, "--match-filter", "url!*=/shorts/ & live_status=?not_live");
+    cmd_append(&cmd, "--print", "[%(upload_date)s] [%(id)s] %(title)s");
+    cmd_append(&cmd, temp_sprintf("https://youtube.com/%s", uploader_id));
+    bool ok = cmd_run(&cmd);
     free(cmd.items);
-    free(chain.cmd.items);
     return ok;
 }
 

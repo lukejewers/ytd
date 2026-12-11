@@ -6,7 +6,6 @@ A small command-line wrapper around [yt-dlp](https://github.com/yt-dlp/yt-dlp) f
 
 - A C compiler and the SQLite 3 development library
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-- [jq](https://jqlang.org/) (for `-l`)
 - Firefox (for `-o`)
 
 ## Quick Start
