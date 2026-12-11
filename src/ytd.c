@@ -72,7 +72,12 @@ bool open_video(const char *open, const char *platform)
         fprintf(stderr, "[ytd] platform %s not supported\n", platform);
         return false;
     }
-    cmd_append(&cmd, "firefox", temp_sprintf("%s/%s", url, open));
+#ifdef __APPLE__
+    cmd_append(&cmd, "open");
+#else
+    cmd_append(&cmd, "xdg-open");
+#endif
+    cmd_append(&cmd, temp_sprintf("%s/%s", url, open));
     bool ok = cmd_run(&cmd);
     free(cmd.items);
     return ok;
@@ -305,7 +310,7 @@ int main(int argc, char **argv)
     char     **download       = flag_str   ("d",     NULL,      "Pass the video ID to download");
     char     **audio          = flag_str   ("a",     NULL,      "Pass the video ID to download the audio");
     Flag_List *download_list  = flag_list  ("dl",               "Pass the list of video IDs to download");
-    char     **open           = flag_str   ("o",     NULL,      "Pass the video ID to open");
+    char     **open           = flag_str   ("o",     NULL,      "Pass the video ID to open in the default browser");
     uint64_t  *latest         = flag_uint64("l",     0,         "Pass the number of latest videos for channel");
 
     if (!flag_parse(argc, argv)) {

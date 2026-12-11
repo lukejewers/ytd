@@ -6,7 +6,6 @@ A small command-line wrapper around [yt-dlp](https://github.com/yt-dlp/yt-dlp) f
 
 - A C compiler and the SQLite 3 development library
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-- Firefox (for `-o`)
 
 ## Quick Start
 
@@ -30,7 +29,7 @@ $ ytd -d VIDEO_ID                # download a video (mp4)
 $ ytd -a VIDEO_ID                # download audio only (mp3)
 $ ytd -dl ID1 -dl ID2 -dl ID3    # download several videos
 $ ytd -l 10 @channel             # list a channel's 10 latest videos
-$ ytd -o VIDEO_ID                # open a video in Firefox
+$ ytd -o VIDEO_ID                # open a video in your default browser
 $ ytd -p twitch -d VIDEO_ID      # use Twitch instead of YouTube
 ```
 
