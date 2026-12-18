@@ -12,19 +12,23 @@ int main(int argc, char **argv)
 
     GO_REBUILD_URSELF(argc, argv);
 
-    shift(argv, argc);
-
-    bool asan = false;
+    bool release = argc > 1 && strcmp(argv[1], "-install") == 0;
 
     Cmd cmd = {0};
     cmd_append(&cmd, "cc");
     cmd_append(&cmd, "-Wall", "-Wextra");
-    if (asan) cmd_append(&cmd, "-g", "-fsanitize=address,undefined");
+    if (release) {
+        cmd_append(&cmd, "-O2");
+    } else {
+        cmd_append(&cmd, "-g", "-fsanitize=address,undefined");
+    }
     cmd_append(&cmd, "-Ithirdparty");
     cmd_append(&cmd, "-o", BUILD_FOLDER"ytd", SRC_FOLDER"ytd.c");
     cmd_append(&cmd, "-lsqlite3");
 
     if (!cmd_run(&cmd)) return 1;
+
+    shift(argv, argc);
 
     if (argc == 0) return 0;
 
